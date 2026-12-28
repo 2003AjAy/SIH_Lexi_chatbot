@@ -1,0 +1,14 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Files the apps write at runtime
+Backend/uploaded_images/
+Text-Extractor/output_elements/
+Text-Extractor/temp_*
