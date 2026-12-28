@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 import streamlit as st
@@ -5,10 +6,10 @@ from pathlib import Path
 
 # API setup for Copilot API
 copilot_api_url = "https://copilot5.p.rapidapi.com/copilot"
-copilot_api_key = "25c40aa56fmsh12b48be18760bb1p11101ejsn4236cc697a09"
+copilot_api_key = os.getenv("RAPIDAPI_KEY")
 
 # Imgur API setup
-imgur_client_id = "8be145a73ee287b"
+imgur_client_id = os.getenv("IMGUR_CLIENT_ID")
 
 def save_uploaded_file(uploaded_file):
     save_dir = Path('uploaded_images')
@@ -52,6 +53,10 @@ def get_copilot_response(message, image_url):
         return response.json()
     else:
         return {"error": f"Error: {response.status_code} - {response.text}"}
+
+if not copilot_api_key or not imgur_client_id:
+    st.error("Set the RAPIDAPI_KEY and IMGUR_CLIENT_ID environment variables before running Lexi (see README).")
+    st.stop()
 
 # Custom CSS to apply gradient to the title
 st.markdown(

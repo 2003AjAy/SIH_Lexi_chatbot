@@ -1,3 +1,4 @@
+import os
 from langchain.tools import BaseTool
 import requests
 import json
@@ -11,7 +12,7 @@ class ImageCaptionTool(BaseTool):
         try:
             with open(img_path, 'rb') as image_file:
                 api_url = "https://copilot5.p.rapidapi.com/copilot"
-                api_key = "25c40aa56fmsh12b48be18760bb1p11101ejsn4236cc697a09"
+                api_key = os.getenv("RAPIDAPI_KEY")
 
                 payload = {
                     "message": "Describe this image",
@@ -52,7 +53,7 @@ class ObjectDetectionTool(BaseTool):
         try:
             with open(img_path, 'rb') as image_file:
                 api_url = "https://copilot5.p.rapidapi.com/copilot"
-                api_key = "25c40aa56fmsh12b48be18760bb1p11101ejsn4236cc697a09"
+                api_key = os.getenv("RAPIDAPI_KEY")
 
                 payload = {
                     "message": "Detect objects in this image",

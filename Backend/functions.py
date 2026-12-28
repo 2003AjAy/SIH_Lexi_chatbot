@@ -1,4 +1,5 @@
 from transformers import BlipProcessor, BlipForConditionalGeneration, DetrImageProcessor, DetrForObjectDetection
+import sys
 from PIL import Image
 import torch
 
@@ -62,6 +63,7 @@ def detect_objects(image_path):
 
 
 if __name__ == '__main__':
-    image_path = '/home/phillip/Desktop/todays_tutorial/52_langchain_ask_questions_video/code/test.jpg'
-    detections = detect_objects(image_path)
-    print(detections)
+    if len(sys.argv) != 2:
+        sys.exit('Usage: python functions.py <image_path>')
+    print(get_image_caption(sys.argv[1]))
+    print(detect_objects(sys.argv[1]))

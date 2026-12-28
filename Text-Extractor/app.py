@@ -6,8 +6,12 @@ from PIL import Image
 import pytesseract
 from typing import List, Tuple
 
-# Set the path to the Tesseract executable
-pytesseract.pytesseract.tesseract_cmd = "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+# Path to the Tesseract executable: TESSERACT_CMD if set, else the default Windows
+# install location if it exists, else whatever `tesseract` is on PATH.
+_WINDOWS_TESSERACT = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+_tesseract_cmd = os.getenv("TESSERACT_CMD") or (_WINDOWS_TESSERACT if os.path.exists(_WINDOWS_TESSERACT) else None)
+if _tesseract_cmd:
+    pytesseract.pytesseract.tesseract_cmd = _tesseract_cmd
 
 # Extract text from image using Tesseract OCR
 def extract_text(image: Image.Image) -> str:
